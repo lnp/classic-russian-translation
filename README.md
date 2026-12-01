@@ -12,6 +12,23 @@
 
 ---
 
+## Как перевести новую книгу (скопируйте этот промпт агенту)
+
+Чтобы не разбираться вручную, какой файл и в какой каталог положить, просто откройте ИИ-агента (Antigravity, Cursor, Claude Code и др.) в папке с вашей книгой и отправьте ему эту команду:
+
+```text
+Подключи систему художественного перевода из https://github.com/lnp/classic-russian-translation:
+1. Скачай в корень моего проекта AGENTS.md, qmi_eval.py, папку docs/ и шаблон agents/autonomous-literary-critic.md.
+2. Зарегистрируй изолированного субагента-критика по agents/autonomous-literary-critic.md (через define_subagent, либо используй Persona Shift по docs/critic_protocol.md, если среда одноагентная).
+3. Подготовь сквозной глоссарий glossary.md по шаблону docs/glossary_template.md, распарси исходник моей книги [<укажи_файл_книги>] в индексированный массив абзацев и переводи строго по одному юниту (глава <= 80 абзацев или кванты по 50–70 абзацев) по правилам AGENTS.md: Tabula Rasa, Source Pinning 1-к-1, qmi_eval.py >= 9.6 и свежий критик на каждый юнит.
+```
+
+> [!NOTE]
+> * В **Google Antigravity**, **Cursor** и многих других агентных IDE файл `AGENTS.md` в корне проекта считывается **автоматически** (переименовывать его в `GEMINI.md` не нужно).
+> * Каталог `docs/` не загружается в системный промпт целиком — агент открывает его файлы сам только на соответствующих этапах (аудит критика, расчёт QMI, сноски и финал книги).
+
+---
+
 ## Зачем этот проект нужен
 
 1. **Против RLHF-санитаризации и канцелярита:** возвращает русской прозе живой глагол Норы Галь (с защитой от гиперкомпенсации там, где автор намеренно сух), бесстрашную авторскую оптику без эвфемизмов, синтаксис *Тема → Рема* и чистоту хронотопа (без псевдорусского лубка и фени 1990-х).
@@ -80,7 +97,7 @@ python qmi_eval.py --file sample_pairs.json --lang en --json
 
 ## Как подключить Канон к вашему ИИ-агенту
 
-* **Google Antigravity / Gemini CLI:** скопируйте [`AGENTS.md`](AGENTS.md) и [`docs/`](docs/) в рабочее пространство (либо переименуйте копию `AGENTS.md` в `GEMINI.md` / `.gemini/rules/AGENTS.md`). Определение критика — [`agents/autonomous-literary-critic.md`](agents/autonomous-literary-critic.md).
+* **Google Antigravity / Gemini CLI:** скопируйте [`AGENTS.md`](AGENTS.md) и [`docs/`](docs/) в корень вашего проекта. Antigravity нативно читает `AGENTS.md` **без переименования в `GEMINI.md`** (дополнительные правила можно также класть в `.agents/rules/*.md`). Определение критика — [`agents/autonomous-literary-critic.md`](agents/autonomous-literary-critic.md) (регистрируется агентом через `define_subagent`).
 * **Cursor IDE:** скопируйте [`AGENTS.md`](AGENTS.md) и `docs/` в корень и добавьте в `.cursorrules`:
   ```markdown
   При переводе художественной прозы строго следуй правилам ./AGENTS.md и подключаемым модулям в ./docs/.
