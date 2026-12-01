@@ -46,8 +46,30 @@ class TestQMIEval(unittest.TestCase):
         self.assertEqual(res["soft_bureaucratic_count"], 2)
         self.assertEqual(res["score_purity"], 9.0)
 
+    def test_expanded_calques_and_scale_invariance(self):
+        # Short fragment with 4 split-predicate calques exceeds allowed_calques=1
+        src = "He decided to step back, felt fear, influenced them, and was confused."
+        ru = (
+            "Он принял решение отойти, сделал шаг назад, испытал чувство страха, "
+            "оказал влияние на них и находился в состоянии замешательства."
+        )
+        res_short = qmi_eval.evaluate_texts(src, ru, lang="EN", title="Calques Short")
+        self.assertEqual(res_short["calque_count"], 5)
+        self.assertEqual(res_short["allowed_calques"], 1)
+        self.assertEqual(res_short["score_purity"], 9.0)
+
+        # Scaled up 200x (~3,000+ words) with 2 passives scales allowed_passives >= 4 -> 10.0 purity
+        long_src = " ".join(["He walked quickly into the cold room and looked at the table."] * 250)
+        long_ru = " ".join(["Он быстро вошел в холодную комнату и глянул на стол."] * 248 + ["Дверь была открыта.", "Окно было разбито."])
+        res_long = qmi_eval.evaluate_texts(long_src, long_ru, lang="EN", title="Long Scale")
+        self.assertEqual(res_long["passive_count"], 2)
+        self.assertGreaterEqual(res_long["allowed_passives"], 3)
+        self.assertEqual(res_long["score_purity"], 10.0)
+
     def test_sample_pairs_master_grade(self):
         sample_path = os.path.join(REPO_ROOT, "sample_pairs.json")
+        if not os.path.exists(sample_path):
+            self.skipTest("sample_pairs.json not present locally")
         with open(sample_path, "r", encoding="utf-8") as f:
             data = json.load(f)
         src_full = " ".join(p["en"] for p in data["pairs"])

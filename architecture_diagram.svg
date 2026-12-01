@@ -36,7 +36,7 @@
 
   <!-- Title -->
   <text x="500" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#1a202c">Архитектура конвейера литературного перевода (Gated Multi-Agent Pipeline)</text>
-  <text x="500" y="60" text-anchor="middle" font-size="13" fill="#718096">Source Pinning 1-к-1, Квантование (50–70 абз.), QMI v2.0, LLM-as-a-Judge</text>
+  <text x="500" y="60" text-anchor="middle" font-size="13" fill="#718096">Source Pinning 1-к-1, Квантование (50–70 абз.), QMI v2.1, Auto-MQM Критик</text>
 
   <!-- 1. Исходный корпус -->
   <g filter="url(#shadow)">
@@ -89,7 +89,7 @@
     <rect x="450" y="85" width="255" height="225" rx="10" fill="url(#gradOrange)" stroke="#fbd38d" stroke-width="1.5"/>
     <rect x="450" y="85" width="255" height="28" rx="10" fill="#dd6b20"/>
     <rect x="450" y="100" width="255" height="13" fill="#dd6b20"/>
-    <text x="577" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3. ШЛЮЗ QMI v2.0 (Zero Deps)</text>
+    <text x="577" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3. ШЛЮЗ QMI v2.1 (Zero Deps)</text>
 
     <rect x="462" y="122" width="231" height="88" rx="6" fill="#ffffff" stroke="#feebc8"/>
     <text x="474" y="139" font-size="11" font-weight="700" fill="#c05621">Валидатор qmi_eval.py (stdlib):</text>
@@ -122,17 +122,17 @@
     <text x="855" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4. LLM-AS-A-JUDGE (КРИТИК)</text>
 
     <rect x="760" y="122" width="191" height="62" rx="6" fill="#ffffff" stroke="#c6f6d5"/>
-    <text x="855" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#22543d">Изолированная сессия</text>
-    <text x="855" y="156" text-anchor="middle" font-size="9" fill="#276749">Протокол WMT-Literary</text>
+    <text x="855" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#22543d">1 юнит = 1 чистый критик</text>
+    <text x="855" y="156" text-anchor="middle" font-size="9" fill="#276749">Auto-MQM + J_apparatus + Глоссарий</text>
     <text x="855" y="171" text-anchor="middle" font-size="9" fill="#4a5568">Поиск санитаризации, калек и фальши</text>
 
     <rect x="760" y="192" width="191" height="52" rx="6" fill="#ffffff" stroke="#c6f6d5"/>
     <text x="855" y="209" text-anchor="middle" font-size="10" font-weight="700" fill="#22543d">Дефектная ведомость</text>
-    <text x="855" y="223" text-anchor="middle" font-size="9" fill="#4a5568">Таргетированная калибровка дельты</text>
-    <text x="855" y="235" text-anchor="middle" font-size="9" fill="#718096">Правка строго указанных строк</text>
+    <text x="855" y="223" text-anchor="middle" font-size="9" fill="#4a5568">Обезличенный Р2 + стыки (±1 абз.)</text>
+    <text x="855" y="235" text-anchor="middle" font-size="9" fill="#718096">Вето переводчика на вкусовые MINOR</text>
 
     <rect x="760" y="252" width="191" height="44" rx="6" fill="#f0fff4" stroke="#68d391" stroke-width="1.5"/>
-    <text x="855" y="271" text-anchor="middle" font-size="11" font-weight="700" fill="#22543d">APPROVED 10.0 / 10</text>
+    <text x="855" y="271" text-anchor="middle" font-size="11" font-weight="700" fill="#22543d">APPROVED (0 CRIT / MAJ)</text>
     <text x="855" y="285" text-anchor="middle" font-size="9" fill="#276749">Фиксация мастер-данных кванта</text>
   </g>
 

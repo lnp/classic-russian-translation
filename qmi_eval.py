@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Quality Mastery Index (QMI v2.0, stdlib-only)
+Quality Mastery Index (QMI v2.1, stdlib-only)
 Canonical Mathematical Evaluation Tool for Literary AI Agents (EN/DE/FR -> RU)
 Based on the Golden Canon of Russian Literary Translation (Gal, Chukovsky, Lozinsky).
 Zero External Dependencies (Python 3.8+ standard library only).
@@ -39,8 +39,15 @@ SOFT_BUREAUCRATIC_PATTERNS = [
     r'\bнек(?:ий|ая|ое|ие|ого|ой|ому|им|ом)\b',
 ]
 
+# Syntactic calques & split-predicate nominalizations (penalized above length-scaled allowance)
 CALQUE_PATTERNS = [
     r'\bс\s+(?:удивлением|любопытством|интересом|облегчением|осторожностью|тревогой|ужасом)\b',
+    r'\bприня(?:л|ла|ло|ли|ть)\s+решени[ея]\b',
+    r'\bоказа(?:л|ла|ло|ли|ть)\s+(?:влияни[ея]|воздействи[ея]|помощь|сопротивлени[ея])\b',
+    r'\bсдела(?:л|ла|ло|ли|ть)\s+шаг\b',
+    r'\bнаходи(?:лся|лась|лось|лись|ться)\s+в\s+состоянии\b',
+    r'\bпредставля(?:ет|ют|л|ла|ло|ли)\s+собой\b',
+    r'\b(?:ощути|ощуща|испыта|испытыва)(?:л|ла|ло|ли|ет|ют|ть)\s+чувств[оа]\b',
 ]
 
 PASSIVE_EXCLUSIONS = {
@@ -142,19 +149,19 @@ NON_VERB_WORDS = {
 
 VERB_SUFFIX_RE = re.compile(
     r'^(?:'
-    r'[а-яё]{2,}(?:[аяеиыоу](?:л|ла|ло|ли)(?:сь|ся)?)|'           # past tense
-    r'[а-яё]{2,}(?:[аяеиыоу]ть(?:ся)?)|'                          # infinitives -ать/-ять/-еть/-ить/-ыть/-оть/-уть
-    r'[а-яё]+(?:йти|сти|зти|чти)(?:сь|ся)?|'                      # infinitives -ти
-    r'[а-яё]{2,}(?:ечь|очь|ячь|ичь)(?:ся)?|'                      # infinitives -чь
-    r'[а-яё]{2,}(?:ает|яет|еет|ует|юет|оет|ают|яют|еют|уют|юют|оют)(?:ся)?|'  # 3sg/3pl
-    r'[а-яё]{2,}(?:ешь|ишь|ете|ите|ёшь|ёте)(?:ся)?|'              # 2sg/2pl
-    r'[а-яё]{2,}(?:тся|ться)|'                                    # -тся / -ться
-    r'[а-яё]{2,}(?:аем|яем|еем|уем|юем|оем)(?:ся)?|'              # 1pl conj I
-    r'[а-яё]{2,}(?:аю|яю|ею|ствую)|'                              # 1sg -аю/-яю/-ею/-ствую
-    r'[а-яё]{2,}(?:юсь|усь)|'                                     # 1sg reflexive
-    r'[а-яё]{2,}(?:[аяеиыу]в(?:ши(?:сь|ся)?)?)|'                  # past gerunds (without -ов nouns)
-    r'[а-яё]{2,}(?:аясь|яясь|еясь|уясь|дя|зя|ся|вя|мя|ря|ча|жа|ша|ща)(?:сь)?|' # clean imperfective gerunds
-    r'[а-яё]{2,}(?:[бвгдзклмнпрстфхцчшщ](?:ит|ат|ят|ут|ет|ёт))|'  # 3sg/3pl short stems
+    r'[а-яё]{2,}(?:[аяеиыоу](?:л|ла|ло|ли)(?:сь|ся)?)|'
+    r'[а-яё]{2,}(?:[аяеиыоу]ть(?:ся)?)|'
+    r'[а-яё]+(?:йти|сти|зти|чти)(?:сь|ся)?|'
+    r'[а-яё]{2,}(?:ечь|очь|ячь|ичь)(?:ся)?|'
+    r'[а-яё]{2,}(?:ает|яет|еет|ует|юет|оет|ают|яют|еют|уют|юют|оют)(?:ся)?|'
+    r'[а-яё]{2,}(?:ешь|ишь|ете|ите|ёшь|ёте)(?:ся)?|'
+    r'[а-яё]{2,}(?:тся|ться)|'
+    r'[а-яё]{2,}(?:аем|яем|еем|уем|юем|оем)(?:ся)?|'
+    r'[а-яё]{2,}(?:аю|яю|ею|ствую)|'
+    r'[а-яё]{2,}(?:юсь|усь)|'
+    r'[а-яё]{2,}(?:[аяеиыу]в(?:ши(?:сь|ся)?)?)|'
+    r'[а-яё]{2,}(?:аясь|яясь|еясь|уясь|дя|зя|ся|вя|мя|ря|ча|жа|ша|ща)(?:сь)?|'
+    r'[а-яё]{2,}(?:[бвгдзклмнпрстфхцчшщ](?:ит|ат|ят|ут|ет|ёт))|'
     r'[а-яё]*(?:буд|стан|пойм|возьм|начн|прид|уйд|выйд|войд|найд|скаж|покаж|мож|помож|пройд|сяд|ляж|умр|жив|зов|бер|нес|вед|вез|дад|ед|ид|беж)(?:ем|им)(?:ся)?|'
     r'(?:есть|мог|смог|помог|лег|лёг|погиб|исчез|высох|умер|замер|шел|шёл|пришел|пришёл|ушел|ушёл|вышел|вошел|вошёл|нашел|нашёл|прошел|прошёл|дошел|дошёл|обошел|обошёл|подошел|подошёл|перешел|перешёл|буду|будет|будут|будешь|будем|будете|стану|станет|станут|вижу|смотрю|говорю|бегу|иду|сижу|пишу|скажу|могу|хочу|стою|бою|пою|даю|дам|даст|дадут|ем|ест|едят|толкую|бунтую|рисую)'
     r')$'
@@ -256,12 +263,12 @@ def evaluate_texts(src_text, ru_text, lang="EN", title="Fragment"):
         s_vol = max(3.0, 10.0 - 2.0 * (dist / span))
     s_vol = round(min(10.0, max(0.0, s_vol)), 1)
 
-    # 2. Zipf-Heaps Lexical Polyphony (S_lex) using stemmed vocabulary
+    # 2. Zipf-Heaps Lexical Polyphony (S_lex) using stemmed vocabulary & smooth short-dialogue calibration
     src_stems = len({stem_src(w, lang) for w in src_words})
     ru_stems = len({stem_ru(w) for w in ru_words})
     u_ratio = ru_stems / src_stems if src_stems else 0.0
 
-    length_correction = 0.04 * math.log(max(1.0, n_src / 1000.0))
+    length_correction = 0.04 * math.log(max(0.25, n_src / 1000.0))
     target_u = cfg["base_u"] + length_correction
 
     if u_ratio >= target_u:
@@ -285,7 +292,7 @@ def evaluate_texts(src_text, ru_text, lang="EN", title="Fragment"):
         s_verb = max(3.0, 7.5 - (11.5 - verb_pct) * 0.9)
     s_verb = round(min(10.0, s_verb), 1)
 
-    # 4. Stylistic Purity (S_purity)
+    # 4. Scale-Invariant Stylistic Purity (S_purity)
     lower_ru = clean_ru.lower()
     hard_bur = sum(len(re.findall(p, lower_ru)) for p in HARD_BUREAUCRATIC_PATTERNS)
     soft_bur = sum(len(re.findall(p, lower_ru)) for p in SOFT_BUREAUCRATIC_PATTERNS)
@@ -299,17 +306,21 @@ def evaluate_texts(src_text, ru_text, lang="EN", title="Fragment"):
     real_passives = [p for p in passives if p[1] not in PASSIVE_EXCLUSIONS]
     n_passives = len(real_passives)
 
+    # Scale passive & calque allowances to text length (per 1,000 Russian words)
+    allowed_passives = max(2, round((n_ru / 1000.0) * 1.5))
+    allowed_calques = max(1, round((n_ru / 1000.0) * 1.0))
+
     s_purity = (
         10.0
         - (hard_bur * 2.0)
         - (soft_bur * 0.5)
-        - (max(0, n_passives - 5) * 0.2)
-        - (max(0, calque_count - 2) * 0.2)
+        - (max(0, n_passives - allowed_passives) * 0.25)
+        - (max(0, calque_count - allowed_calques) * 0.25)
     )
     s_purity = round(min(10.0, max(0.0, s_purity)), 1)
 
-    # 5. Composite Score Q_total
-    q_total = 0.25 * s_vol + 0.30 * s_lex + 0.25 * s_verb + 0.20 * s_purity
+    # 5. Balanced Composite Score Q_total (equal 0.25 weight for each of the 4 pillars)
+    q_total = 0.25 * s_vol + 0.25 * s_lex + 0.25 * s_verb + 0.25 * s_purity
     q_total = round(q_total, 1)
 
     # 6. Academic Status Tier
@@ -341,7 +352,9 @@ def evaluate_texts(src_text, ru_text, lang="EN", title="Fragment"):
         "hard_bureaucratic_count": hard_bur,
         "soft_bureaucratic_count": soft_bur,
         "passive_count": n_passives,
+        "allowed_passives": allowed_passives,
         "calque_count": calque_count,
+        "allowed_calques": allowed_calques,
         "score_vol": s_vol,
         "score_lex": s_lex,
         "score_verb": s_verb,
@@ -364,7 +377,7 @@ def print_table(results):
 def main():
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-    parser = argparse.ArgumentParser(description="Quality Mastery Index (QMI v2.0) Translation Evaluator")
+    parser = argparse.ArgumentParser(description="Quality Mastery Index (QMI v2.1) Translation Evaluator")
     parser.add_argument("--file", "-f", help="Path to translated JSON file (containing pairs array or list of chapters)")
     parser.add_argument("--orig", "-o", help="Path to original source text file")
     parser.add_argument("--trans", "-t", help="Path to translated Russian text file")
@@ -398,7 +411,7 @@ def main():
             title = data.get("title", "Text")
             results.append(evaluate_texts(src_full, ru_full, lang=args.lang, title=title))
     else:
-        print("QMI Engine v2.0 (Calibrated, Zero Deps) - Usage:")
+        print("QMI Engine v2.1 (Calibrated, Zero Deps) - Usage:")
         print("  1. Evaluate JSON file:  python qmi_eval.py --file <data.json> [--lang EN/DE/FR]")
         print("  2. Evaluate text files: python qmi_eval.py --orig <orig.txt> --trans <ru.txt> [--lang EN/DE/FR] [--title Title]")
         sys.exit(0)
