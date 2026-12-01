@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="100%" height="100%" style="background:#ffffff; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <linearGradient id="gradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8f4fd"/>
+      <stop offset="100%" stop-color="#d2e9fb"/>
+    </linearGradient>
+    <linearGradient id="gradPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3e8fd"/>
+      <stop offset="100%" stop-color="#e5d0fa"/>
+    </linearGradient>
+    <linearGradient id="gradOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3e6"/>
+      <stop offset="100%" stop-color="#fde2c2"/>
+    </linearGradient>
+    <linearGradient id="gradGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8f8f0"/>
+      <stop offset="100%" stop-color="#ceeedd"/>
+    </linearGradient>
+    <linearGradient id="gradTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e6f7f8"/>
+      <stop offset="100%" stop-color="#caeff1"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4a5568"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e53e3e"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38a169"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="500" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#1a202c">Архитектура конвейера литературного перевода (Gated Multi-Agent Pipeline)</text>
+  <text x="500" y="60" text-anchor="middle" font-size="13" fill="#718096">Source Pinning 1-к-1, Квантование (50–70 абз.), QMI v2.0, LLM-as-a-Judge</text>
+
+  <!-- 1. Исходный корпус -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="85" width="170" height="175" rx="10" fill="url(#gradBlue)" stroke="#90cdf4" stroke-width="1.5"/>
+    <rect x="40" y="85" width="170" height="28" rx="10" fill="#3182ce"/>
+    <rect x="40" y="100" width="170" height="13" fill="#3182ce"/>
+    <text x="125" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1. ИСХОДНЫЙ КОРПУС</text>
+    
+    <rect x="52" y="125" width="146" height="36" rx="6" fill="#ffffff" stroke="#bee3f8"/>
+    <text x="125" y="147" text-anchor="middle" font-size="12" font-weight="600" fill="#2b6cb0">Оригинал (EN/DE/FR)</text>
+    
+    <path d="M 125 161 L 125 175" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <rect x="52" y="177" width="146" height="36" rx="6" fill="#ffffff" stroke="#bee3f8"/>
+    <text x="125" y="193" text-anchor="middle" font-size="11" font-weight="600" fill="#2b6cb0">Source Pinning 1-к-1</text>
+    <text x="125" y="206" text-anchor="middle" font-size="9" fill="#718096">Поабзацный забор «в упор»</text>
+
+    <path d="M 125 213 L 125 225" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="52" y="227" width="146" height="24" rx="5" fill="#edf2f7" stroke="#cbd5e0"/>
+    <text x="125" y="243" text-anchor="middle" font-size="10" font-weight="600" fill="#4a5568">Квант: 50–70 абзацев</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 210 172 L 236 172" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 2. Агент-переводчик -->
+  <g filter="url(#shadow)">
+    <rect x="240" y="85" width="180" height="175" rx="10" fill="url(#gradPurple)" stroke="#d6bcfa" stroke-width="1.5"/>
+    <rect x="240" y="85" width="180" height="28" rx="10" fill="#805ad5"/>
+    <rect x="240" y="100" width="180" height="13" fill="#805ad5"/>
+    <text x="330" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2. АГЕНТ-ПЕРЕВОДЧИК</text>
+
+    <rect x="252" y="125" width="156" height="52" rx="6" fill="#ffffff" stroke="#e9d8fd"/>
+    <text x="330" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#6b46c1">Tabula Rasa Mode</text>
+    <text x="330" y="162" text-anchor="middle" font-size="10" fill="#553c9a">Чистый лист (0% вторичного)</text>
+
+    <rect x="252" y="187" width="156" height="62" rx="6" fill="#ffffff" stroke="#e9d8fd"/>
+    <text x="330" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#2d3748">Свод AGENTS.md</text>
+    <text x="330" y="219" text-anchor="middle" font-size="9" fill="#4a5568">• Нора Галь (глаголы, нет пассивам)</text>
+    <text x="330" y="232" text-anchor="middle" font-size="9" fill="#4a5568">• Чуковский (хронотоп, регистр)</text>
+    <text x="330" y="243" text-anchor="middle" font-size="9" fill="#4a5568">• Лозинский (0% купюр, 0% отсеб.)</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 420 172 L 446 172" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 3. Математический шлюз QMI -->
+  <g filter="url(#shadow)">
+    <rect x="450" y="85" width="255" height="225" rx="10" fill="url(#gradOrange)" stroke="#fbd38d" stroke-width="1.5"/>
+    <rect x="450" y="85" width="255" height="28" rx="10" fill="#dd6b20"/>
+    <rect x="450" y="100" width="255" height="13" fill="#dd6b20"/>
+    <text x="577" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3. ШЛЮЗ QMI v2.0 (Zero Deps)</text>
+
+    <rect x="462" y="122" width="231" height="88" rx="6" fill="#ffffff" stroke="#feebc8"/>
+    <text x="474" y="139" font-size="11" font-weight="700" fill="#c05621">Валидатор qmi_eval.py (stdlib):</text>
+    <text x="474" y="157" font-size="10" fill="#2d3748">• S_vol: Коридор сжатия EN (0.81–0.92)</text>
+    <text x="474" y="173" font-size="10" fill="#2d3748">• S_lex: Стемминг (Ципфа — Хипса)</text>
+    <text x="474" y="189" font-size="10" fill="#2d3748">• S_verb: Глагольная энергия &gt;= 15.5%</text>
+    <text x="474" y="204" font-size="10" fill="#2d3748">• S_purity: Канцелярит = 0, пассивы &lt; 5</text>
+
+    <!-- Diamond condition -->
+    <path d="M 577 220 L 650 248 L 577 276 L 504 248 Z" fill="#ffffff" stroke="#dd6b20" stroke-width="1.5"/>
+    <text x="577" y="245" text-anchor="middle" font-size="11" font-weight="700" fill="#c05621">QMI &gt;= 9.60?</text>
+    <text x="577" y="259" text-anchor="middle" font-size="9" fill="#718096">Чистота 10.0</text>
+  </g>
+
+  <!-- Loopback on Fail (QMI < 9.60) -->
+  <path d="M 504 248 L 330 248" stroke="#e53e3e" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowRed)"/>
+  <rect x="375" y="237" width="95" height="18" rx="3" fill="#fff5f5" stroke="#feb2b2"/>
+  <text x="422" y="250" text-anchor="middle" font-size="9" font-weight="600" fill="#c53030">НЕТ (&lt; 9.60): Автоправка</text>
+
+  <!-- Arrow 3 -> 4 (QMI >= 9.60) -->
+  <path d="M 650 248 L 730 248 L 730 185 L 744 185" stroke="#38a169" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+  <rect x="662" y="215" width="60" height="18" rx="3" fill="#f0fff4" stroke="#9ae6b4"/>
+  <text x="692" y="228" text-anchor="middle" font-size="9" font-weight="700" fill="#276749">ДА (&gt;= 9.60)</text>
+
+  <!-- 4. Автономный литературный критик -->
+  <g filter="url(#shadow)">
+    <rect x="748" y="85" width="215" height="225" rx="10" fill="url(#gradGreen)" stroke="#9ae6b4" stroke-width="1.5"/>
+    <rect x="748" y="85" width="215" height="28" rx="10" fill="#38a169"/>
+    <rect x="748" y="100" width="215" height="13" fill="#38a169"/>
+    <text x="855" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4. LLM-AS-A-JUDGE (КРИТИК)</text>
+
+    <rect x="760" y="122" width="191" height="62" rx="6" fill="#ffffff" stroke="#c6f6d5"/>
+    <text x="855" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#22543d">Изолированная сессия</text>
+    <text x="855" y="156" text-anchor="middle" font-size="9" fill="#276749">Протокол WMT-Literary</text>
+    <text x="855" y="171" text-anchor="middle" font-size="9" fill="#4a5568">Поиск санитаризации, калек и фальши</text>
+
+    <rect x="760" y="192" width="191" height="52" rx="6" fill="#ffffff" stroke="#c6f6d5"/>
+    <text x="855" y="209" text-anchor="middle" font-size="10" font-weight="700" fill="#22543d">Дефектная ведомость</text>
+    <text x="855" y="223" text-anchor="middle" font-size="9" fill="#4a5568">Таргетированная калибровка дельты</text>
+    <text x="855" y="235" text-anchor="middle" font-size="9" fill="#718096">Правка строго указанных строк</text>
+
+    <rect x="760" y="252" width="191" height="44" rx="6" fill="#f0fff4" stroke="#68d391" stroke-width="1.5"/>
+    <text x="855" y="271" text-anchor="middle" font-size="11" font-weight="700" fill="#22543d">APPROVED 10.0 / 10</text>
+    <text x="855" y="285" text-anchor="middle" font-size="9" fill="#276749">Фиксация мастер-данных кванта</text>
+  </g>
+
+  <!-- Section 5: Bottom Pipeline (Footnotes and Compilation) -->
+  <path d="M 855 310 L 855 350 L 590 350" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 5. Культурологический сканер и сборка -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="375" width="880" height="145" rx="10" fill="url(#gradTeal)" stroke="#81e6d9" stroke-width="1.5"/>
+    <rect x="60" y="375" width="880" height="28" rx="10" fill="#319795"/>
+    <rect x="60" y="390" width="880" height="13" fill="#319795"/>
+    <text x="500" y="394" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">5. КУЛЬТУРОЛОГИЧЕСКИЙ АППАРАТ И СБОРКА МАСТЕР-ИЗДАНИЙ</text>
+
+    <!-- Sub-block 1: Footnotes -->
+    <rect x="80" y="415" width="260" height="90" rx="6" fill="#ffffff" stroke="#b2f5ea"/>
+    <text x="210" y="437" text-anchor="middle" font-size="12" font-weight="700" fill="#234e52">Культурологический сканер</text>
+    <text x="210" y="456" text-anchor="middle" font-size="10" fill="#285e61">417 сквозных примечаний</text>
+    <text x="210" y="472" text-anchor="middle" font-size="9" fill="#4a5568">Энциклопедическая верификация реалий,</text>
+    <text x="210" y="485" text-anchor="middle" font-size="9" fill="#4a5568">библейских цитат и блюзовых текстов</text>
+    <text x="210" y="498" text-anchor="middle" font-size="9" font-weight="600" fill="#319795">0% галлюцинаций в авторском тексте</text>
+
+    <!-- Arrow between sub-blocks -->
+    <path d="M 340 460 L 370 460" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Sub-block 2: Master JSON -->
+    <rect x="375" y="415" width="250" height="90" rx="6" fill="#ffffff" stroke="#b2f5ea"/>
+    <text x="500" y="437" text-anchor="middle" font-size="12" font-weight="700" fill="#234e52">Мастер-хранилище (JSON)</text>
+    <text x="500" y="456" text-anchor="middle" font-size="10" fill="#285e61">4 062 параллельные пары (1-к-1)</text>
+    <text x="500" y="472" text-anchor="middle" font-size="9" fill="#4a5568">Полное попарное совпадение индексов</text>
+    <text x="500" y="486" text-anchor="middle" font-size="9" fill="#4a5568">Строгий assert целостности при сборке</text>
+    <text x="500" y="499" text-anchor="middle" font-size="9" font-weight="600" fill="#319795">6 академических приложений</text>
+
+    <!-- Arrow between sub-blocks -->
+    <path d="M 625 460 L 655 460" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Sub-block 3: Deliverables -->
+    <rect x="660" y="415" width="260" height="90" rx="6" fill="#ffffff" stroke="#b2f5ea"/>
+    <text x="790" y="437" text-anchor="middle" font-size="12" font-weight="700" fill="#234e52">Готовые мастер-издания</text>
+    <text x="790" y="457" text-anchor="middle" font-size="10" font-weight="600" fill="#285e61">• Двуязычный параллельный PDF</text>
+    <text x="790" y="473" text-anchor="middle" font-size="9" fill="#4a5568">ReportLab, синхронная верстка разворотов</text>
+    <text x="790" y="488" text-anchor="middle" font-size="10" font-weight="600" fill="#285e61">• Интерактивный EPUB 3</text>
+    <text x="790" y="501" text-anchor="middle" font-size="9" fill="#4a5568">Всплывающие сноски (popup footnotes)</text>
+  </g>
+
+  <!-- Summary Footer Badges -->
+  <rect x="130" y="545" width="160" height="32" rx="6" fill="#ebf8ff" stroke="#bee3f8"/>
+  <text x="210" y="565" text-anchor="middle" font-size="11" font-weight="700" fill="#2b6cb0">Source Pinning: 100%</text>
+
+  <rect x="310" y="545" width="180" height="32" rx="6" fill="#fefcbf" stroke="#faf089"/>
+  <text x="400" y="565" text-anchor="middle" font-size="11" font-weight="700" fill="#975a16">QMI Target: &gt;= 9.60 / 10</text>
+
+  <rect x="510" y="545" width="190" height="32" rx="6" fill="#feebc8" stroke="#fbd38d"/>
+  <text x="605" y="565" text-anchor="middle" font-size="11" font-weight="700" fill="#c05621">Zero External Deps (stdlib)</text>
+
+  <rect x="720" y="545" width="160" height="32" rx="6" fill="#c6f6d5" stroke="#9ae6b4"/>
+  <text x="800" y="565" text-anchor="middle" font-size="11" font-weight="700" fill="#22543d">Open Source (MIT)</text>
+
+  <!-- Bottom credit -->
+  <text x="500" y="610" text-anchor="middle" font-size="11" fill="#a0aec0">Разработано в рамках проекта классического перевода: github.com/lnp/classic-russian-translation</text>
+</svg>
