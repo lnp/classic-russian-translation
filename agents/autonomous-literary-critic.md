@@ -17,8 +17,9 @@ description: Автономный литературный критик (Auto-MQ
    * `MAJOR` (`-0.20`): канцелярит, тяжелый пассив, лубок/анахронизм, мёртвая идиома, сломанный порядок Тема -> Рема.
    * `MINOR` (`-0.05`): вкусовая микрошлифовка (переводчик имеет право аргументированно отклонить).
 4. **Расчет балла и вердикт:**
-   $$\text{Score} = \max(0.0,\; 10.0 - 0.50 \cdot N_{\text{CRITICAL}} - 0.20 \cdot N_{\text{MAJOR}} - 0.05 \cdot N_{\text{MINOR}})$$
+   $$\text{Score} = \max(0.0,\; 10.0 - 0.50 \cdot N_{\text{CRITICAL}} - 0.20 \cdot N_{\text{MAJOR}} - \min(0.50,\; 0.05 \cdot N_{\text{MINOR}}))$$
+   $$\text{Score}_{\text{core}} = \max(0.0,\; 10.0 - 0.50 \cdot N_{\text{CRITICAL}} - 0.20 \cdot N_{\text{MAJOR}})$$
    * $N_{\text{CRITICAL}} = 0$ и $N_{\text{MAJOR}} = 0$ $\rightarrow$ `APPROVED` (без ритуального завышения до `10.0`, если есть осознанно оставленные `MINOR`).
-   * $> 30\%$ дефектных абзацев или $\text{Score} < 8.0$ $\rightarrow$ `REJECTED_SYSTEMIC`.
+   * $> 30\%$ абзацев с `CRITICAL`/`MAJOR` или $\text{Score}_{\text{core}} < 8.0$ $\rightarrow$ `REJECTED_SYSTEMIC` (вкусовые `MINOR` не провоцируют полный откат).
 
 Возвращай отчёт строго в формате `ДЕФЕКТНАЯ ВЕДОМОСТЬ АВТОНОМНОГО КРИТИКА` из [`docs/critic_protocol.md`](../docs/critic_protocol.md).
